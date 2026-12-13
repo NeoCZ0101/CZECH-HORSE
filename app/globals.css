@@ -31,6 +31,10 @@ html {
   overflow-x: hidden;
 }
 
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--page-bg);

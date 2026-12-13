@@ -11,20 +11,12 @@ export type HomeArea = {
 
 export const bodyAreas: HomeArea[] = [
   {
-    id: "vlasy-a-vousy",
+    id: "stravovani",
     pillar: "body",
-    title: "Vlasy a vousy",
-    shortTitle: "Vlasy a vousy",
-    description: "Najít střih a péči, které odpovídají obličeji, vlasům, věku a každodennímu životu.",
-    topics: ["účes", "stav vlasů", "vousy", "péče", "barber nebo kadeřník"],
-  },
-  {
-    id: "plet-a-pece",
-    pillar: "body",
-    title: "Pleť a péče",
-    shortTitle: "Pleť a péče",
-    description: "Pochopit, co tvoje pleť skutečně potřebuje, bez zbytečně složité kosmetické rutiny.",
-    topics: ["základní péče", "akné", "podráždění", "holení", "služby a produkty"],
+    title: "Stravování",
+    shortTitle: "Stravování",
+    description: "Najít způsob stravování, který odpovídá cíli, rozpočtu i běžnému životu.",
+    topics: ["běžný jídelní režim", "hubnutí", "nabírání", "energie", "výživový poradce", "udržitelné změny"],
   },
   {
     id: "telo-pohyb",
@@ -35,12 +27,20 @@ export const bodyAreas: HomeArea[] = [
     topics: ["síla", "kondice", "svaly", "pohyblivost", "držení těla", "spánek a regenerace", "bolesti", "trenér a fyzioterapie"],
   },
   {
-    id: "stravovani",
+    id: "plet-a-pece",
     pillar: "body",
-    title: "Stravování",
-    shortTitle: "Stravování",
-    description: "Najít způsob stravování, který odpovídá cíli, rozpočtu i běžnému životu.",
-    topics: ["běžný jídelní režim", "hubnutí", "nabírání", "energie", "výživový poradce", "udržitelné změny"],
+    title: "Pleť a péče",
+    shortTitle: "Pleť a péče",
+    description: "Pochopit, co tvoje pleť skutečně potřebuje, bez zbytečně složité kosmetické rutiny.",
+    topics: ["základní péče", "akné", "podráždění", "holení", "služby a produkty"],
+  },
+  {
+    id: "vlasy-a-vousy",
+    pillar: "body",
+    title: "Vlasy a vousy",
+    shortTitle: "Vlasy a vousy",
+    description: "Najít střih a péči, které odpovídají obličeji, vlasům, věku a každodennímu životu.",
+    topics: ["účes", "stav vlasů", "vousy", "péče", "barber nebo kadeřník"],
   },
   {
     id: "zuby-a-usmev",

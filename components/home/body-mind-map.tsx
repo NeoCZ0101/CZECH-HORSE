@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Activity, ArrowRight, BookOpen, ChevronDown, CircleDollarSign, Landmark, ReceiptText, Scissors, ShieldCheck, Smile, Sparkles, Target, Utensils } from "lucide-react";
+import { useRef, useState } from "react";
+import { Activity, ArrowRight, BookOpen, ChevronDown, CircleDollarSign, Landmark, Calculator, Scissors, ShieldCheck, Smile, Sparkles, Target, Utensils } from "lucide-react";
 import { bodyAreas } from "@/lib/homepage-data";
 import { financeAreas } from "@/lib/finance-data";
-import { FinanceCalculator } from "./finance-calculator";
+import { BudgetDialog } from "./finance-calculator";
 import { MindNotes } from "./mind-notes";
 
 import art from "./pillar-art.module.css";
 
-type Area = { id: string; shortTitle: string; description: string; topics: string[] };
+type Area = { id: string; shortTitle: string; topics: string[] };
 type Language = "cs" | "en";
 type Pillar = "body" | "mind" | "finance";
 
@@ -24,14 +24,14 @@ const pillarImages: Record<Pillar, readonly [string, string]> = {
 const imageCount = new Set(Object.values(pillarImages).flat()).size;
 
 const headings = {
-  cs: { body: ["Tělo", "Každodenní pohyb a péče."], mind: ["Mysl", "Co mi dělá dobře."], finance: ["Finance", "Přehled. Rezerva. Klid."] },
-  en: { body: ["Body", "Everyday movement and care."], mind: ["Mind", "What lifts my mood."], finance: ["Finance", "Clarity. Reserve. Calm."] },
+  cs: { body: ["Tělo", "Každodenní pohyb a péče."], mind: ["Mysl", "Tak aby ti bylo dobře."], finance: ["Finance", "Práce. Peníze. Investice."] },
+  en: { body: ["Body", "Everyday movement and care."], mind: ["Mind", "So you can feel better."], finance: ["Finance", "Work. Money. Investments."] },
 };
 
 const areaIcons = {
   "vlasy-a-vousy": Scissors, "hair-and-beard": Scissors, "plet-a-pece": Sparkles, "skin-and-care": Sparkles,
   "telo-pohyb": Activity, "movement-and-fitness": Activity, stravovani: Utensils, "food-and-nutrition": Utensils,
-  "zuby-a-usmev": Smile, "teeth-and-smile": Smile, "rozpocet-a-kalkulacka": ReceiptText, "budget-and-calculator": ReceiptText,
+  "zuby-a-usmev": Smile, "teeth-and-smile": Smile, "rozpocet-a-kalkulacka": Calculator, "budget-and-calculator": Calculator,
   "bydleni-a-hypoteka": Landmark, "home-and-mortgage": Landmark, pojisteni: ShieldCheck, "pojisteni-a-ochrana": ShieldCheck, "insurance-and-protection": ShieldCheck,
   "prace-a-prijem": CircleDollarSign, "work-and-income": CircleDollarSign, "vzdelavani-a-rozvoj": Target, "learning-and-growth": Target,
 };
@@ -56,31 +56,36 @@ function PillarHeading({ pillar, language, onReady }: { pillar: Pillar; language
 }
 
 function TopicList({ areas, pillar, language }: { areas: Area[]; pillar: "body" | "finance"; language: Language }) {
-  const calculator = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (!calculator.current) return;
-    const reveal = () => { if (location.hash === "#finance-kalkulacka" && calculator.current) calculator.current.open = true; };
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
-  }, []);
   const cs = language === "cs";
-  const nutrition = cs ? "/stravovani" : "/en/stravovani";
-  const tone = pillar === "body" ? "border-olive/35 hover:border-olive open:bg-olive/5" : "border-petrol/35 hover:border-petrol open:bg-petrol/5";
-  const row = "flex min-h-[4.5rem] w-full cursor-pointer list-none items-center gap-3 p-3 text-left";
+  const base = cs ? "" : "/en";
+  const tone = pillar === "body" ? "border-olive/35" : "border-petrol/35";
+  const row = `flex min-h-[4.5rem] w-full items-center gap-3 rounded-[6px] border bg-surface p-3 text-left ${tone}`;
   return <div className="grid gap-3">{areas.map(area => {
     const food = area.id === "stravovani" || area.id === "food-and-nutrition";
+    const movement = area.id === "telo-pohyb" || area.id === "movement-and-fitness";
+    const income = area.id === "prace-a-prijem" || area.id === "work-and-income";
     const budget = area.id === "rozpocet-a-kalkulacka" || area.id === "budget-and-calculator";
     const Icon = areaIcons[area.id as keyof typeof areaIcons] ?? BookOpen;
     const label = <>
       <span className={`grid size-9 shrink-0 place-items-center rounded-full ${pillar === "body" ? "bg-olive/10 text-olive" : "bg-petrol/10 text-petrol"}`}><Icon size={18} aria-hidden /></span>
-      <span><strong className="block text-sm">{area.shortTitle}</strong><span className="mt-1 block text-xs text-muted">{area.topics.slice(0,2).join(" · ")}</span></span>
+      <span><strong className="block text-sm">{area.shortTitle}</strong><span className="mt-1 block text-xs text-muted">{area.topics.slice(0, income ? 3 : 2).join(" · ")}</span></span>
     </>;
-    return food ? <Link key={area.id} href={nutrition} className={`${row} rounded-[6px] border bg-surface ${tone}`}>{label}<ArrowRight size={16} aria-hidden className="ml-auto shrink-0" /></Link> :
-      <details key={area.id} id={budget ? "finance-kalkulacka" : undefined} ref={budget ? calculator : undefined} className={`group scroll-mt-24 rounded-[6px] border bg-surface ${tone}`}>
-        <summary className={row}>{label}<ChevronDown size={16} aria-hidden className="ml-auto shrink-0 group-open:rotate-180" /></summary>
-        {budget ? <div className="rounded-b-[5px] bg-petrol pt-4 text-cream"><FinanceCalculator language={language} /></div> : <p className="px-4 pb-4 text-sm leading-6 text-forest">{area.description}</p>}
-      </details>;
+    const href = food ? `${base}/stravovani`
+      : movement ? (cs ? "/pohyb-a-kondice" : "/en/movement-and-fitness")
+      : income ? (cs ? "/prijmy-a-investice" : "/en/income-and-investments")
+      : null;
+    if (href) return (
+      <Link key={area.id} href={href}
+        className={`${row} ${pillar === "body" ? "hover:border-olive hover:bg-olive/5" : "hover:border-petrol hover:bg-petrol/5"}`}>
+        {label}<ArrowRight size={16} aria-hidden className="ml-auto shrink-0" />
+      </Link>
+    );
+    if (budget) return (
+      <BudgetDialog key={area.id} language={language} title={area.shortTitle} className={`${row} scroll-mt-24 hover:border-petrol hover:bg-petrol/5`}>
+        {label}<ArrowRight size={16} aria-hidden className="ml-auto shrink-0 text-petrol" />
+      </BudgetDialog>
+    );
+    return <div key={area.id} className={row}>{label}</div>;
   })}</div>;
 }
 

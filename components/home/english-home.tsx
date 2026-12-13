@@ -32,20 +32,12 @@ type Area = {
 
 const bodyAreas: Area[] = [
   {
-    id: "hair-and-beard",
+    id: "food-and-nutrition",
     pillar: "body",
-    title: "Hair and beard",
-    shortTitle: "Hair and beard",
-    description: "Find a cut and routine that suit your face, hair, age and everyday life.",
-    topics: ["haircut", "hair condition", "beard", "routine", "barber or stylist"],
-  },
-  {
-    id: "skin-and-care",
-    pillar: "body",
-    title: "Skin and care",
-    shortTitle: "Skin and care",
-    description: "Understand what your skin actually needs without building an unnecessarily complicated routine.",
-    topics: ["basic routine", "acne", "irritation", "shaving", "services and products"],
+    title: "Food and nutrition",
+    shortTitle: "Food and nutrition",
+    description: "Build an approach to food that matches your goal, budget and ordinary life.",
+    topics: ["daily eating", "fat loss", "gaining", "energy", "nutrition support"],
   },
   {
     id: "movement-and-fitness",
@@ -56,12 +48,20 @@ const bodyAreas: Area[] = [
     topics: ["strength", "fitness", "muscle", "mobility", "posture", "sleep and recovery", "pain"],
   },
   {
-    id: "food-and-nutrition",
+    id: "skin-and-care",
     pillar: "body",
-    title: "Food and nutrition",
-    shortTitle: "Food and nutrition",
-    description: "Build an approach to food that matches your goal, budget and ordinary life.",
-    topics: ["daily eating", "fat loss", "gaining", "energy", "nutrition support"],
+    title: "Skin and care",
+    shortTitle: "Skin and care",
+    description: "Understand what your skin actually needs without building an unnecessarily complicated routine.",
+    topics: ["basic routine", "acne", "irritation", "shaving", "services and products"],
+  },
+  {
+    id: "hair-and-beard",
+    pillar: "body",
+    title: "Hair and beard",
+    shortTitle: "Hair and beard",
+    description: "Find a cut and routine that suit your face, hair, age and everyday life.",
+    topics: ["haircut", "hair condition", "beard", "routine", "barber or stylist"],
   },
   {
     id: "teeth-and-smile",
@@ -128,8 +128,8 @@ const financeAreas: Area[] = [
   {
     id: "budget-and-calculator",
     pillar: "finance",
-    title: "Budget and calculator",
-    shortTitle: "Budget and calculator",
+    title: "Calculator",
+    shortTitle: "Calculator",
     description: "Make a simple picture of what comes in, what goes out and what remains each month.",
     topics: ["income", "spending", "monthly view", "calculator"],
   },
@@ -152,10 +152,10 @@ const financeAreas: Area[] = [
   {
     id: "work-and-income",
     pillar: "finance",
-    title: "Work and income",
-    shortTitle: "Work and income",
-    description: "Connect your work direction, the value of your work and income stability with the life you want to build.",
-    topics: ["employment", "income", "career change", "negotiation"],
+    title: "Income and investments",
+    shortTitle: "Income and investments",
+    description: "What do I receive from employment, business and investment payouts?",
+    topics: ["work", "business", "investments"],
   },
   {
     id: "learning-and-growth",

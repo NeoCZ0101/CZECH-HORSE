@@ -26,6 +26,10 @@ export function Header() {
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
   const navItems = isEnglish ? englishNavItems : czechNavItems;
   const translations: Record<string, string> = {
+    "/pohyb-a-kondice": "/en/movement-and-fitness",
+    "/en/movement-and-fitness": "/pohyb-a-kondice",
+    "/prijmy-a-investice": "/en/income-and-investments",
+    "/en/income-and-investments": "/prijmy-a-investice",
     "/o-mne": "/en/about-me",
     "/en/about-me": "/o-mne",
     "/stravovani/maso-a-ryby": "/en/stravovani/meat-and-fish",

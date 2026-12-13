@@ -15,10 +15,15 @@ export default function AboutPage() {
           O mně
         </h1>
         <div className="mt-6 space-y-5 text-lg leading-8">
-          <h2 className="font-display text-2xl font-semibold text-forest-deep">Proč vzniká Vlastní směr</h2>
-          <p>Jmenuju se David. Vlastní směr jsem začal dělat hlavně pro sebe. Chtěl jsem se líp starat o pleť, vlasy a zuby, zesílit a naučit se vařit pár jídel, ke kterým se budu rád vracet. Vedle toho řeším práci, sebevědomí a peníze. Na webu jsou to tři oblasti. V mém životě je to ale pořád jeden člověk.</p>
-          <p>Dávám sem věci, které chci sám pochopit a vyzkoušet. Když mě zajímá losos, chci vědět, na co se dívat při nákupu, ale taky co s ním doma udělat, aby z něj byla dobrá večeře. A když řeším peníze, první otázka není, kam investovat. Je to: kolik mi po zaplacení běžného měsíce vlastně zbývá?</p>
-          <p>Tenhle web dávám ven už teď, protože podobné otázky možná řešíš taky. Nemusíme mít stejné cíle, aby se nám hodil stejný recept.</p>
+          <p>Nejsem motivační kouč, nebudu ti prodávat recept na dokonalý život a nebudu se usmívat na povel jen proto, aby to dobře vypadalo. Jsem spíš vážný a věcný typ. Mám za sebou dost zkušeností – dobrých i těch, které stály za hovno – a jsem rád, že jsem je zažil. Jenže samotná zkušenost v životě nestačí. Pořád je tu chuť něco dotáhnout a zjistit, kam až to člověk dokáže posunout.</p>
+          <p>Všichni známe ten mentální kolotoč. Na jedné straně vidíš lidi, kteří to v životě schytali od startu, takže máš pocit, že nemáš právo si stěžovat. Na druhé straně vidíš lidi, kteří jedou v úplně jiné lize a mají zdroje za tisíce běžných životů. A uprostřed toho stojíš ty – víš přesně, co bys měl a chtěl dělat, ale hlava ti každý malý krok okamžitě shodí jako „málo“. Výsledek? Paralýza, odpor a zbytečné bičování se.</p>
+          <p><strong>Vlastní směr</strong> vznikl jako způsob, jak tenhle kolotoč rozbít v praxi. Ne přes velké řeči o mindsetu, ale přes konkrétní, mechanické kroky ve třech oblastech, které drží život pohromadě:</p>
+          <ul className="list-disc space-y-3 pl-6">
+            <li><strong>Tělo:</strong> Žádné složité biohackingové rituály. Základní péče, síla a normální jídlo, které dává smysl – od toho, na co se dívat při nákupu, až po to, jak to doma jednoduše uvařit.</li>
+            <li><strong>Mysl:</strong> Jak fungovat s odporem, nechutí a tlakem, aniž by člověk musel hrát divadlo pro okolí nebo si nalhávat, že všechno je super.</li>
+            <li><strong>Finance:</strong> První otázka není, kam investovat miliony. První otázka je: kolik mi po zaplacení běžného měsíce reálně zbývá a jak s těmi kartami, které držím v ruce, naložím dál.</li>
+          </ul>
+          <p>Nedávám sem teorii z knih, ale věci, které sám ověřuju v terénu. Nepotřebujeme mít stejnou startovní čáru ani stejné cíle. Pokud ale řešíš podobné věci a nechceš kolem toho zbytečnou omáčku, možná se ti tady pár konkrétních postupů bude hodit.</p>
         </div>
       </article>
     </main>

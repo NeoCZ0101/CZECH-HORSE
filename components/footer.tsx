@@ -23,8 +23,8 @@ export function Footer() {
   const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
   const links = isEnglish ? englishLinks : czechLinks;
   const description = isEnglish
-    ? "I'm building this for myself and sharing what I learn along the way."
-    : "Tvořím pro sebe. Co se cestou naučím, dávám sem i pro tebe.";
+    ? "You don’t have to be exceptional to start working on yourself."
+    : "Nemusíš být výjimečný, abys na sobě mohl začít pracovat.";
 
   return (
     <footer className="bg-forest-deep text-cream/80">
@@ -32,7 +32,7 @@ export function Footer() {
         <div>
           <p className="font-display text-xl font-semibold text-cream">{platformName}</p>
           <p className="mt-4 max-w-md text-sm leading-6 text-cream/65">{description}</p>
-          <p className="mt-2 text-xs font-semibold text-sand">{isEnglish ? "#DISCIPLINE" : "#DISCIPLÍNA"}</p>
+          <p className="mt-2 text-xs font-semibold text-sand">{isEnglish ? "#DISCIPLINE  #LEARNING" : "#DISCIPLÍNA  #VZDĚLÁVÁNÍ"}</p>
           <Image unoptimized src="/david-signature.svg" alt="David" width={108} height={44} className="mt-2" />
         </div>
 

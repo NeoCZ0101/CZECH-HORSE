@@ -11,8 +11,8 @@ export const financeAreas: FinanceArea[] = [
   {
     id: "rozpocet-a-kalkulacka",
     pillar: "finance",
-    title: "Rozpočet a kalkulačka",
-    shortTitle: "Rozpočet a kalkulačka",
+    title: "Kalkulačka",
+    shortTitle: "Kalkulačka",
     description: "Udělat si jednoduchý přehled o tom, kolik každý měsíc přichází, odchází a zbývá.",
     topics: ["příjmy", "výdaje", "měsíční přehled", "kalkulačka"],
   },
@@ -35,10 +35,10 @@ export const financeAreas: FinanceArea[] = [
   {
     id: "prace-a-prijem",
     pillar: "finance",
-    title: "Práce a příjem",
-    shortTitle: "Práce a příjem",
-    description: "Propojit pracovní směr, cenu vlastní práce a stabilitu příjmu s tím, co chceš dlouhodobě žít.",
-    topics: ["zaměstnání", "výdělek", "změna práce", "vyjednávání"],
+    title: "Příjmy a investice",
+    shortTitle: "Příjmy a investice",
+    description: "Kolik mi přináší zaměstnání, podnikání a vyplacené výnosy z investic?",
+    topics: ["práce", "podnikání", "investice"],
   },
   {
     id: "vzdelavani-a-rozvoj",
